@@ -1,0 +1,1 @@
+{"per_class_recall":{"A":{"T-shirt/top":0.888,"Trouser":0.984,"Pullover":0.896,"Dress":0.915,"Coat":0.824,"Sandal":0.967,"Shirt":0.625,"Sneaker":0.97,"Bag":0.983,"Ankle boot":0.964},"B":{"T-shirt/top":0.878,"Trouser":0.964,"Pullover":0.815,"Dress":0.904,"Coat":0.812,"Sandal":0.976,"Shirt":0.676,"Sneaker":0.962,"Bag":0.962,"Ankle boot":0.956}}}

@@ -1,0 +1,44 @@
+12:36:16 === mnist_diagnostic (mnist) ===
+12:36:17 train A n=48926 manip={'type': 'remove_class', 'cls': 7, 'fraction': 0.9, 'class_count_before': 5639, 'removed': 5075}
+12:36:17 train B n=54001 manip={'type': 'flip_pair', 'pair': [4, 9], 'fraction': 0.2, 'flipped_4_to_9': 1052, 'flipped_9_to_4': 1071}
+12:36:38   CNN lr=0.001 epoch=1 val_acc=0.9722 (17s)
+12:36:53   CNN lr=0.001 epoch=2 val_acc=0.9782 (15s)
+12:37:09   CNN lr=0.001 epoch=3 val_acc=0.9820 (16s)
+12:37:26   CNN lr=0.001 epoch=4 val_acc=0.9863 (17s)
+12:37:42   CNN lr=0.001 epoch=5 val_acc=0.9872 (16s)
+12:37:59   CNN lr=0.001 epoch=6 val_acc=0.9847 (17s)
+12:38:16   CNN lr=0.0005 epoch=1 val_acc=0.9543 (17s)
+12:38:32   CNN lr=0.0005 epoch=2 val_acc=0.9702 (17s)
+12:38:50   CNN lr=0.0005 epoch=3 val_acc=0.9783 (18s)
+12:39:07   CNN lr=0.0005 epoch=4 val_acc=0.9850 (17s)
+12:39:24   CNN lr=0.0005 epoch=5 val_acc=0.9848 (17s)
+12:39:41   CNN lr=0.0005 epoch=6 val_acc=0.9843 (17s)
+12:40:36   MLP hidden=(256,) alpha=0.0001 val_acc=0.9593 (55s)
+12:41:34   MLP hidden=(256,) alpha=0.001 val_acc=0.9618 (57s)
+12:42:47   MLP hidden=(256, 128) alpha=0.0001 val_acc=0.9448 (74s)
+12:44:05   MLP hidden=(256, 128) alpha=0.001 val_acc=0.9487 (78s)
+12:44:07 TEST accuracy A=0.9884 B=0.9612
+12:44:08 group counts: {'both_correct': 9553, 'both_wrong': 57, 'only_A_correct': 331, 'only_B_correct': 59}
+12:44:08 done -> /home/claude/part1/outputs/mnist_diagnostic
+12:44:08 === fmnist_natural (fmnist) ===
+12:44:08 train A n=54000 manip={'type': None}
+12:44:08 train B n=54000 manip={'type': None}
+12:44:28   CNN lr=0.001 epoch=1 val_acc=0.8712 (20s)
+12:44:48   CNN lr=0.001 epoch=2 val_acc=0.8935 (19s)
+12:45:06   CNN lr=0.001 epoch=3 val_acc=0.8998 (19s)
+12:45:26   CNN lr=0.001 epoch=4 val_acc=0.9027 (19s)
+12:45:44   CNN lr=0.001 epoch=5 val_acc=0.9123 (18s)
+12:46:03   CNN lr=0.001 epoch=6 val_acc=0.9082 (19s)
+12:46:22   CNN lr=0.0005 epoch=1 val_acc=0.8513 (19s)
+12:46:40   CNN lr=0.0005 epoch=2 val_acc=0.8752 (19s)
+12:47:00   CNN lr=0.0005 epoch=3 val_acc=0.8850 (20s)
+12:47:20   CNN lr=0.0005 epoch=4 val_acc=0.8960 (20s)
+12:47:39   CNN lr=0.0005 epoch=5 val_acc=0.8993 (20s)
+12:47:59   CNN lr=0.0005 epoch=6 val_acc=0.9015 (20s)
+12:49:09   MLP hidden=(256,) alpha=0.0001 val_acc=0.8977 (70s)
+12:51:09   MLP hidden=(256,) alpha=0.001 val_acc=0.8977 (120s)
+12:52:22   MLP hidden=(256, 128) alpha=0.0001 val_acc=0.8940 (73s)
+12:54:03   MLP hidden=(256, 128) alpha=0.001 val_acc=0.8915 (101s)
+12:54:06 TEST accuracy A=0.9016 B=0.8905
+12:54:07 group counts: {'both_correct': 8552, 'both_wrong': 631, 'only_A_correct': 464, 'only_B_correct': 353}
+12:54:07 done -> /home/claude/part1/outputs/fmnist_natural

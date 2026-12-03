@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Same Score, Different Mistakes</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <header>
+    <h1>Same Score, Different Mistakes</h1>
+    <label>Experiment
+      <select id="experiment">
+        <option value="fmnist_natural">Fashion-MNIST (natural errors)</option>
+        <option value="mnist_diagnostic">MNIST (diagnostic)</option>
+      </select>
+    </label>
+  </header>
+
+  <!-- Starter: shows that the exports load. Replace with the real views. -->
+  <main>
+    <section id="summary"></section>
+    <section id="overview"></section>       <!-- class-level overview -->
+    <section id="paired-score"></section>   <!-- four (cA, cB) facets -->
+    <section id="gallery"></section>        <!-- linked images -->
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
