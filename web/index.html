@@ -2,27 +2,68 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Same Score, Different Mistakes</title>
+  <link rel="icon" href="data:,">
   <link rel="stylesheet" href="css/style.css">
   <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
 </head>
 <body>
-  <header>
-    <h1>Same Score, Different Mistakes</h1>
-    <label>Experiment
-      <select id="experiment">
-        <option value="fmnist_natural">Fashion-MNIST (natural errors)</option>
-        <option value="mnist_diagnostic">MNIST (diagnostic)</option>
-      </select>
-    </label>
+  <header class="app-header">
+    <div class="titles">
+      <h1>Same Score, Different Mistakes</h1>
+      <p class="subtitle">Interactive Comparison of Where Two Classifiers Fail</p>
+    </div>
+    <div class="controls">
+      <label class="control">
+        <span>Dataset</span>
+        <select id="dataset" aria-label="Dataset"></select>
+      </label>
+      <button id="reset" type="button" class="btn" title="Clear all filters, selections and view settings">Reset All</button>
+    </div>
   </header>
 
-  <!-- Starter: shows that the exports load. Replace with the real views. -->
-  <main>
-    <section id="summary"></section>
-    <section id="overview"></section>       <!-- class-level overview -->
-    <section id="paired-score"></section>   <!-- four (cA, cB) facets -->
-    <section id="gallery"></section>        <!-- linked images -->
+  <main class="app-main">
+    <div id="status" class="status" role="status" hidden></div>
+
+    <section id="summary" class="summary" aria-label="Summary statistics"></section>
+
+    <div class="dashboard">
+      <div class="col-left">
+        <section class="card" id="overview" aria-labelledby="overview-title">
+          <div class="card-head">
+            <h2 id="overview-title">Class-level Overview</h2>
+            <p class="card-sub">Share of each recorded class by correctness group. Click a label or segment to filter; Shift-click labels to add classes.</p>
+          </div>
+          <div id="overview-chart"></div>
+        </section>
+
+        <section class="card" id="filters" aria-labelledby="filters-title">
+          <div class="card-head">
+            <h2 id="filters-title">Filters</h2>
+          </div>
+          <div id="filter-panel" class="filter-panel"></div>
+        </section>
+      </div>
+
+      <section class="card" id="paired-score" aria-labelledby="paired-title">
+        <div class="card-head">
+          <h2 id="paired-title">Paired Confidence Comparison</h2>
+          <p class="card-sub" id="paired-sub"></p>
+        </div>
+        <div id="paired-chart"></div>
+        <p class="note">Each point represents one test instance. The diagonal indicates equal prediction
+          scores. Scores are uncalibrated and should not be interpreted as probabilities of correctness.</p>
+      </section>
+    </div>
+
+    <section class="card" id="gallery" aria-labelledby="gallery-title">
+      <div class="card-head">
+        <h2 id="gallery-title">Linked Instance Gallery</h2>
+        <p class="card-sub">Instances in the current selection, with both models' predictions. Click an image for details.</p>
+      </div>
+      <div id="gallery-body"></div>
+    </section>
   </main>
 
   <script type="module" src="js/main.js"></script>
