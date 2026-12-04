@@ -12,7 +12,7 @@ Team: Xiang Chen, Chengzhi He, and Ruoyan Xiong
 |---|---|
 | Models and prediction export (`pipeline/`, `exports/`) | Done: models trained, frozen and exported; checks pass |
 | Interactive interface (`web/`) | Starter page loads the exports; views not yet built |
-| Reference views: confusion matrices, Boxer (`web/baselines/`) | Not started |
+| Reference views: confusion matrices, Boxer (`web/baselines/`, `tools/boxer/`) | Confusion Matrices tab done; original Boxer runs as a separate local app (see [Boxer reference application](#boxer-reference-application)) |
 | Label-audit analysis (`analysis/`) | Audit copy and key ready; ranking not yet written |
 | Formative walkthroughs (`evaluation/`) | Protocol template ready; no sessions yet |
 | Presentation and report (`report/`) | Not started |
@@ -54,7 +54,10 @@ same-score-different-mistakes/
 │   ├── index.html
 │   ├── css/
 │   ├── js/                 data.js (loader), main.js, views/ (one file per view)
-│   └── baselines/          confusion matrices, Boxer or Boxer-inspired baseline
+│   └── baselines/          confusion matrices; Boxer launch dialog and walkthrough
+│
+├── tools/
+│   └── boxer/              setup, conversion, server and validation for the original Boxer
 │
 ├── analysis/               offline analyses that are not part of the UI
 │   └── label_audit/        candidate ranking, Precision@m, random baseline
@@ -85,6 +88,81 @@ cd .. && python -m http.server 8000
 
 To retrain from scratch, place the raw files as described in `data/README.md` and run `python pipeline/run_pipeline.py` (about 20 minutes on a laptop CPU). This **overwrites** `exports/` and `models/`, so do it only on purpose: the exports are frozen for evaluation.
 
+## Boxer reference application
+
+The evaluation uses the **original Boxer** as a second reference system, unmodified, next to our dashboard:
+
+> Gleicher, M., Barve, A., Yu, X., and Heimerl, F. (2020). Boxer: Interactive Comparison of Classifier Results. *Computer Graphics Forum*, 39(3), 181–193. https://doi.org/10.1111/cgf.13972
+
+**Version.**
+- Repository: [uwgraphics/BoxerRelease](https://github.com/uwgraphics/BoxerRelease).
+- Revision: the official prebuilt `gh-pages` build, pinned to commit `6fdb1e093bc5e73c6f5a13a6f1c63c1c9b532244` (built from master `a8387d8`).
+- License: MIT, © 2021 UW Graphics Group.
+- Mode: discrete multiclass features.
+- We have not tested the snapshot used for the 2020 paper. Everything below describes this release only.
+
+**Our code versus third-party code.**
+- In this repository: `tools/boxer/` (setup, conversion, server, validation), `web/baselines/boxer/launch.js` (the dashboard's launch dialog) and the documentation.
+- Boxer itself: downloaded by the setup into `tools/boxer/local/` (gitignored), verified against pinned SHA-256 hashes, and never modified or committed.
+- The converted data and the 20,000 image tiles are also generated there and are not committed.
+
+**Install and convert** (Python 3.8+ and Pillow; internet on the first run only):
+
+```bash
+python3 tools/boxer/setup_boxer.py     # download + verify Boxer, convert both datasets, validate; rerun is a no-op
+```
+
+The converter turns `exports/<dataset>/predictions.json` and `sprite.png` into Boxer's
+`results.csv` (`id, actual, ModelA_CNN, ModelB_MLP`) and `features.csv` (`id, sample_id,
+test_index, confidence_A, confidence_B, image`). It writes one 28×28 PNG per instance and keeps
+the record order. It uses only the recorded labels, the predictions and the confidences: no
+groups, manipulation metadata, diagnostics or audit files.
+
+**Serve.**
+
+```bash
+python3 tools/boxer/serve_boxer.py     # http://127.0.0.1:8765/ (local only); Ctrl+C to stop
+```
+
+The server never stops other programs. If port 8765 is taken, it says by what. Then use
+`--port 8775` and open the dashboard as `http://localhost:8000/web/?boxer=http://127.0.0.1:8775/`.
+
+**Open it from the dashboard.**
+- Click **Open Boxer ↗** next to the tabs.
+- The dialog shows whether Boxer is running, plus the dataset URL for the dataset selected in the dashboard, with a copy button.
+- **Open Boxer** opens Boxer in a new tab; the dashboard keeps its state.
+- Boxer has no URL parameter for datasets, so loading takes one paste.
+
+**Load both datasets in Boxer.**
+1. Click the round **+** button (top left).
+2. Paste a URL into **Enter Custom Dataset URL** and click **Load**:
+   - `http://127.0.0.1:8765/data/fmnist_natural/`
+   - `http://127.0.0.1:8765/data/mnist_diagnostic/`
+3. Optionally, use **Excluded classifiers** to hide Boxer's automatic Oracle, Majority and Random classifiers.
+
+The task script for walkthroughs, with separate facilitator, participant and researcher parts, is
+[`web/baselines/boxer/walkthrough.md`](web/baselines/boxer/walkthrough.md).
+
+**Validate.**
+
+```bash
+python3 tools/boxer/validate_boxer.py             # converted files vs. the frozen JSON (counts, IDs, labels, confidences, images, no leakage)
+python3 tools/boxer/validate_boxer.py --browser   # also drives the real Boxer UI in headless Chrome and reads the counts back
+```
+
+**Known limitations** (of Boxer on our data, see [`web/baselines/boxer/README.md`](web/baselines/boxer/README.md)):
+- **Confidence filtering.** Only through Feature Histogram bins; there is no free threshold.
+- **No paired view.** Discrete mode has no view of `confidence_A` against `confidence_B`.
+- **One image at a time.** Focus Item shows a single instance's image.
+- **Row ids.** Boxer's `Id` column is a row index (0–9,999); our stable ID is the separate `sample_id` feature.
+- **External fonts and icons.** They come from Google Fonts and jsDelivr. Offline, icons show as words.
+- **Default example dataset.** On each page load Boxer first tries to load its Iris example from GitHub. Offline, it shows a "Dataset load failed … CORS extension" alert: click OK, no extension is needed.
+- **Baseline classifiers.** Boxer adds Oracle, Majority and Random classifiers automatically. They must be excluded again after every page reload.
+
+**Troubleshooting.** See [`tools/boxer/README.md`](tools/boxer/README.md#troubleshooting). It covers
+the startup alert, degraded icons, data URLs that do not load (use `127.0.0.1` for both Boxer and
+the data), checksum errors, and port conflicts.
+
 ## Current Results (frozen)
 
 | Experiment | Model A (CNN) | Model B (MLP) | Both correct | Both wrong | Only A correct | Only B correct |
@@ -106,7 +184,7 @@ MNIST diagnostic manipulations, applied to the training split only: model A has 
 - [x] Train classifiers and export predictions
 - [ ] Sketch alternatives for displaying both models' confidence
 - [ ] Build the interactive prototype (overview, paired-score view, gallery)
-- [ ] Build reference views (confusion matrices, Boxer)
+- [x] Build reference views (confusion matrices, original Boxer as a local app)
 - [ ] Label-audit ranking and random baseline
 - [ ] Run formative walkthroughs and document cases
 - [ ] Prepare the final presentation and report
@@ -114,7 +192,7 @@ MNIST diagnostic manipulations, applied to the training split only: model A has 
 ## References
 
 - Ren et al. (2016). Squares: Supporting Interactive Performance Analysis for Multiclass Classifiers.
-- Gleicher et al. (2020). Boxer: Interactive Comparison of Classifier Results.
+- Gleicher, M., Barve, A., Yu, X., and Heimerl, F. (2020). Boxer: Interactive Comparison of Classifier Results. Computer Graphics Forum, 39(3), 181–193. https://doi.org/10.1111/cgf.13972
 - Görtler et al. (2022). Neo: Generalizing Confusion Matrix Visualization to Hierarchical and Multi-Output Labels.
 - LeCun et al. (1998). Gradient-Based Learning Applied to Document Recognition.
 - Xiao et al. (2017). Fashion-MNIST: A Novel Image Dataset for Benchmarking Machine Learning Algorithms.

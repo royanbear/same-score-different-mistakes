@@ -15,3 +15,7 @@ node_modules/
 .DS_Store
 .vscode/
 .idea/
+
+# Boxer reference application: downloaded third-party build, converted data and images
+# (regenerate with: python3 tools/boxer/setup_boxer.py)
+tools/boxer/local/

@@ -10,23 +10,31 @@ import { sortRecords } from "../filters.js";
 /**
  * @param container DOM element
  * @param handlers  {onPage(page), onSort(sort), onOpen(record)}
+ * @param options   {idPrefix, idleText, zeroText} — lets several galleries coexist
+ *                  (element ids are prefixed) and adapts the empty-state wording.
  */
-export function createGallery(container, handlers) {
+export function createGallery(container, handlers, options = {}) {
   const root = d3.select(container);
+  const {
+    idPrefix = "",
+    idleText = "Select a class, brush a region, or click a density bin to inspect a subset. " +
+      "Matching images appear here with both models' predictions.",
+    zeroText = "No instances match the current selection. Loosen a filter or clear the selection.",
+  } = options;
 
   const bar = root.append("div").attr("class", "gallery-bar");
   const info = bar.append("div").attr("class", "gallery-info");
   const controls = bar.append("div").attr("class", "gallery-controls");
   const sortLabel = controls.append("label").attr("class", "control");
   sortLabel.append("span").text("Sort by");
-  const sortSel = sortLabel.append("select").attr("id", "gallery-sort").attr("aria-label", "Sort gallery");
+  const sortSel = sortLabel.append("select").attr("id", `${idPrefix}gallery-sort`).attr("aria-label", "Sort gallery");
   sortSel.selectAll("option").data(SORTS).join("option").attr("value", (d) => d.id).text((d) => d.label);
   sortSel.on("change", () => handlers.onSort(sortSel.property("value")));
   const pager = controls.append("div").attr("class", "pager");
-  const prev = pager.append("button").attr("type", "button").attr("class", "btn btn-sm").attr("id", "page-prev")
+  const prev = pager.append("button").attr("type", "button").attr("class", "btn btn-sm").attr("id", `${idPrefix}page-prev`)
     .text("Previous");
   const pageText = pager.append("span").attr("class", "page-text");
-  const next = pager.append("button").attr("type", "button").attr("class", "btn btn-sm").attr("id", "page-next")
+  const next = pager.append("button").attr("type", "button").attr("class", "btn btn-sm").attr("id", `${idPrefix}page-next`)
     .text("Next");
 
   const grid = root.append("div").attr("class", "gallery-grid");
@@ -51,8 +59,7 @@ export function createGallery(container, handlers) {
       prev.property("disabled", true);
       next.property("disabled", true);
       empty.attr("hidden", null).attr("class", "gallery-empty")
-        .text("Select a class, brush a region, or click a density bin to inspect a subset. " +
-          "Matching images appear here with both models' predictions.");
+        .text(idleText);
       return;
     }
     bar.classed("is-idle", false);
@@ -77,7 +84,7 @@ export function createGallery(container, handlers) {
     next.property("disabled", page >= pages - 1 || !total).on("click", () => handlers.onPage(page + 1));
 
     empty.attr("hidden", total ? true : null).attr("class", "gallery-empty is-zero")
-      .text("No instances match the current selection. Loosen a filter or clear the selection.");
+      .text(zeroText);
 
     const names = meta.class_names;
     grid.selectAll(".card").data(items, (r) => r.id).join(
