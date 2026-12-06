@@ -11,11 +11,11 @@ Team: Xiang Chen, Chengzhi He, and Ruoyan Xiong
 | Component | Status |
 |---|---|
 | Models and prediction export (`pipeline/`, `exports/`) | Done: models trained, frozen and exported; checks pass |
-| Interactive interface (`web/`) | Starter page loads the exports; views not yet built |
+| Interactive interface (`web/`) | Linked class overview, paired-score plots and gallery available with a [browser check](web/tests/visml_verify_checks.py) |
 | Reference views: confusion matrices, Boxer (`web/baselines/`, `tools/boxer/`) | Confusion Matrices tab done; original Boxer runs as a separate local app (see [Boxer reference application](#boxer-reference-application)) |
-| Label-audit analysis (`analysis/`) | Audit copy and key ready; ranking not yet written |
-| Formative walkthroughs (`evaluation/`) | Protocol template ready; no sessions yet |
-| Presentation and report (`report/`) | Not started |
+| Label-audit analysis (`analysis/`) | [Ranking and fixed-seed baseline](analysis/label_audit/README.md) reproduced on the frozen MNIST audit export |
+| Formative walkthroughs (`evaluation/`) | [Two author-selected cases](evaluation/cases/) documented. External reviewer sessions pending |
+| Presentation and report (`report/`) | [Evaluation section and figure](report/README.md) available for integration |
 
 ## Overview
 
@@ -183,9 +183,9 @@ MNIST diagnostic manipulations, applied to the training split only: model A has 
 
 - [x] Train classifiers and export predictions
 - [ ] Sketch alternatives for displaying both models' confidence
-- [ ] Build the interactive prototype (overview, paired-score view, gallery)
+- [x] Build the interactive prototype (overview, paired-score view, gallery)
 - [x] Build reference views (confusion matrices, original Boxer as a local app)
-- [ ] Label-audit ranking and random baseline
+- [x] Label-audit ranking and random baseline
 - [ ] Run formative walkthroughs and document cases
 - [ ] Prepare the final presentation and report
 
