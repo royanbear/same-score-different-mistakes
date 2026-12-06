@@ -1,0 +1,38 @@
+{
+  "reference_commit": "e2ba9eef1784694878e0021145379746859cc8fb",
+  "input_sha256": {
+    "exports/mnist_diagnostic/predictions_audit.json": "64e900a3a94b1ae0fdae8957664043fcd5ca649b2580d959736229f0cfa5a42e",
+    "exports/mnist_diagnostic/predictions.csv": "6f895c9fcc3668d036fb3efeda1c0f78edaed06052754d725e15715a1b7d5beb",
+    "analysis/label_audit/private/audit_key.json": "cf572c50c0d44f3138187c608088122cb43754960ff514383503ab473d4469a5"
+  },
+  "dataset": "MNIST diagnostic / test with planted label alterations",
+  "test_records": 10000,
+  "planted_label_changes": 100,
+  "score_rule": "maximum top-class score among models disagreeing with audit label",
+  "tie_break": "ascending lexical sample ID",
+  "threshold_inclusive": 0.9,
+  "candidate_pool": 546,
+  "above_or_equal_threshold": 235,
+  "inspection_budget_cap": 100,
+  "inspected_m": 100,
+  "planted_changes_found": 89,
+  "precision_at_m": 0.89,
+  "recovery": 0.89,
+  "sample_random_baseline": {
+    "draws": 1000,
+    "seed": 3001,
+    "rng": "xorshift32",
+    "pool_order": "frozen JSON order",
+    "sample_without_replacement": true,
+    "mean_hits": 18.308,
+    "sd_hits_population": 3.4031068158375515,
+    "empirical_central_95pct_hits": [
+      12,
+      25
+    ],
+    "expected_hits_uniform_exact": 18.315018315018314,
+    "mean_precision": 0.18308,
+    "sd_precision_population": 0.03403106815837551
+  },
+  "limitation": "Measures recovery of planted changes under this benchmark, not real label quality or UI usability."
+}
